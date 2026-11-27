@@ -1,0 +1,51 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <LangVersion>preview</LangVersion>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+    <!-- "IsTestProject" is technically not needed, since this project already references Microsoft.NET.Test.Sdk, but it doesn't hurt to be explicit -->
+
+    <LibffiTestPackageVersion Condition="'$(LibffiTestPackageVersion)' == ''">3.8.1-r.2</LibffiTestPackageVersion>
+    <SdlTestPackageVersion Condition="'$(SdlTestPackageVersion)' == ''">3.4.20-r.1</SdlTestPackageVersion>
+    <UseNativeTestPackage Condition="'$(UseNativeTestPackage)' == ''">true</UseNativeTestPackage>
+    <SdlImageTestPackageVersion Condition="'$(SdlImageTestPackageVersion)' == ''">3.4.8-r.0</SdlImageTestPackageVersion>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.6.0" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="3.1.5">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+    <PackageReference Include="xunit.v3" Version="3.2.2" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Sdl3Sharp.Libffi.Test" Version="$(LibffiTestPackageVersion)" />
+    <PackageReference Include="Sdl3Sharp.SDL.Test" Version="$(SdlTestPackageVersion)" />
+  </ItemGroup>
+
+  <ItemGroup Condition="'$(UseNativeTestPackage)' == 'true'">
+    <PackageReference Include="Sdl3Sharp.SDL_image.Test" Version="$(SdlImageTestPackageVersion)" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Sdl3Sharp.Image\Sdl3Sharp.Image.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="Xunit" />
+  </ItemGroup>
+
+  <Target Name="ValidateNativeTestPackages" BeforeTargets="CollectPackageReferences">
+    <Error Condition="'$(LibffiTestPackageVersion)' == ''" Text="The 'LibffiTestPackageVersion' property must be set." />
+    <Error Condition="'$(SdlTestPackageVersion)' == ''" Text="The 'SdlTestPackageVersion' property must be set." />
+    <Error Condition="'$(UseNativeTestPackage)' == 'true' and '$(SdlImageTestPackageVersion)' == ''" Text="The 'SdlImageTestPackageVersion' property must be set when 'UseNativeTestPackage' is true." />
+  </Target>
+
+</Project>

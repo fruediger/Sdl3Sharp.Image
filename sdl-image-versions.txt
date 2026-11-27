@@ -1,0 +1,34 @@
+# ╭────────────────────────────────────────────────────────────────────────────╮
+# │ This file lists native SDL image versions supported by SDL3# Image         │
+# ├────────────────────────────────────────────────────────────────────────────┤
+# │ For each SDL image version in the format "x.y.z" listed here,              │
+# │ up to what's defined in "make.json" as "runtimesVersion" (≤),              │
+# │ a C# preprocessor symbol called "SDL_IMAGEx_y_z_OR_GREATER" will be        │
+# │ defined.                                                                   │
+# ├────────────────────────────────────────────────────────────────────────────┤
+# │ Once a new native SDL image version is released                            │
+# │ (not a SDL3# Image release!), it should be added here if it is supported   │
+# │ (we support most SDL image versions).                                      │
+# ╰────────────────────────────────────────────────────────────────────────────╯
+
+# ╭───────────────────╮
+# │ 3.2.x releases    │
+# ╰───────────────────╯
+
+3.2.6 # SDL's first official release of the 3.x series, we'll start our official support here too
+
+# ╭───────────────────╮
+# │ 3.3.x releases    │
+# ╰───────────────────╯
+
+3.3.4
+
+# ╭───────────────────╮
+# │ 3.4.x releases    │
+# ╰───────────────────╯
+
+3.4.0
+3.4.2 # The first SDL3 image version we ship with SDL3# Image (and therefore officially support)
+3.4.4
+3.4.6
+3.4.8

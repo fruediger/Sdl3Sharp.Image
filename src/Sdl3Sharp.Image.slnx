@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="Sdl3Sharp.Image/Sdl3Sharp.Image.csproj" />
+    <Project Path="Sdl3Sharp.SourceGeneration/Sdl3Sharp.SourceGeneration.csproj" />
+  </Folder>
+  <Folder Name="/tests/" />
+  <Project Path="../tests/Sdl3Sharp.Image.Tests/Sdl3Sharp.Image.Tests.csproj" Id="6e969336-b082-4c27-8b97-4248cb96fcfb" />
+</Solution>
