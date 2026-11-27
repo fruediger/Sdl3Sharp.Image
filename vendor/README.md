@@ -61,7 +61,7 @@ See also [`vendor/NOTICE.md`](NOTICE.md).
 3. Replace files in this directory.
 4. Check file sizes and recompute SHA-256 values and update the table above.
 5. Verify build and tests.
-6. If package versions changed, update MSBuild references in [`GenerateSdlDefines.targets`](../src/GenerateSdlDefines.targets) accordingly.
+6. If package versions changed, update MSBuild references in [`GenerateSdlImageDefines.targets`](../src/GenerateSdlImageDefines.targets) accordingly.
 
 ## Notes
 
