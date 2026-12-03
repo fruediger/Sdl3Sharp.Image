@@ -74,7 +74,7 @@ partial class Animation
 	/// <summary>
 	/// Loads an animation from a file
 	/// </summary>
-	/// <param name="file">Path on the filesystem containing an animated image.</param>
+	/// <param name="file">Path on the filesystem containing an animated image</param>
 	/// <returns>Returns a new <see href="https://wiki.libsdl.org/SDL3_image/IMG_Animation">IMG_Animation</see>, or NULL on error</returns>
 	/// <remarks>
 	/// <para>
@@ -126,7 +126,7 @@ partial class Animation
 	/// </remarks>
 	/// <seealso href="https://wiki.libsdl.org/SDL3_image/IMG_LoadAnimationTyped_IO">IMG_LoadAnimationTyped_IO</seealso>
 	[NativeImportFunction<Library>(CallConvs = [typeof(CallConvCdecl)])]
-	internal unsafe static partial IMG_Animation* IMG_LoadAnimation_IO(Stream.SDL_IOStream* src, CBool closeio, byte* type);
+	internal unsafe static partial IMG_Animation* IMG_LoadAnimationTyped_IO(Stream.SDL_IOStream* src, CBool closeio, byte* type);
 
 #if SDL_IMAGE3_4_0_OR_GREATER
 
@@ -215,6 +215,21 @@ partial class Animation
 	/// <seealso href="https://wiki.libsdl.org/SDL3_image/IMG_SaveANIAnimation_IO">IMG_SaveANIAnimation_IO</seealso>
 	[NativeImportFunction<Library>(CallConvs = [typeof(CallConvCdecl)])]
 	internal unsafe static partial CBool IMG_SaveANIAnimation_IO(IMG_Animation* anim, Stream.SDL_IOStream* dst, CBool closeio);
+
+	/// <summary>
+	/// Saves an animation to a file
+	/// </summary>
+	/// <param name="anim">The animation to save</param>
+	/// <param name="file">Path on the filesystem containing an animated image.</param>
+	/// <returns>Returns true on success or false on failure; call SDL_GetError() for more information</returns>
+	/// <remarks>
+	/// <para>
+	/// For formats that accept a quality, a default quality of 90 will be used.
+	/// </para>
+	/// </remarks>
+	/// <seealso href="https://wiki.libsdl.org/SDL3_image/IMG_SaveAnimation">IMG_SaveAnimation</seealso>
+	[NativeImportFunction<Library>(CallConvs = [typeof(CallConvCdecl)])]
+	internal unsafe static partial CBool IMG_SaveAnimation(IMG_Animation* anim, byte* file);
 
 	/// <summary>
 	/// Saves an animation to an SDL_IOStream
